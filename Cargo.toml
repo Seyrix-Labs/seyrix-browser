@@ -1,0 +1,38 @@
+[package]
+name = "seyrix-browser"
+version = "0.1.0"
+edition = "2021"
+description = "A Rust desktop browser: egui chrome with an embedded wry WebView"
+license = "MIT"
+
+[lib]
+name = "seyrix_browser"
+path = "src/lib.rs"
+
+[[bin]]
+name = "seyrix-browser"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.29.1", default-features = false, features = ["default_fonts", "glow"] }
+wry = "0.58.2"
+url = "2.5"
+egui_extras = { version = "0.29.1", features = ["all_loaders"] }
+rfd = "0.15"
+ureq = "3"
+serde_json = "1"
+raw-window-handle = "0.6"
+zip = { version = "2.4.2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+webview2-com = "0.39.1"
+windows-core = "0.62.2"
+
+[target.'cfg(any(target_os = "linux", target_os = "dragonfly", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd"))'.dependencies]
+gtk = "0.19"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

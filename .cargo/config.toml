@@ -1,0 +1,15 @@
+# This workspace is built with the GNU Rust toolchain on this Windows machine
+# because the MSVC linker (link.exe) is not installed.
+#
+# On Windows GNU targets the MSVC linker is not used; rustc needs a MinGW
+# linker. Using the GCC driver from WinLibs produced a binary whose CRT
+# constructor table was malformed (SIGSEGV before main with eframe), so we use
+# the `ld.lld` that ships inside the Rust toolchain instead. LLD reads the
+# same MinGW import libraries (`-L .../self-contained`) that rustc passes and
+# produces a valid PE image.
+#
+# If you build on another machine, either:
+#   * use the default MSVC toolchain and delete this file, or
+#   * point `linker` at your own `ld.lld.exe` / `x86_64-w64-mingw32-gcc.exe`.
+[target.x86_64-pc-windows-gnu]
+linker = "C:\\Users\\lukan\\.rustup\\toolchains\\stable-x86_64-pc-windows-gnu\\lib\\rustlib\\x86_64-pc-windows-gnu\\bin\\rust-lld.exe"

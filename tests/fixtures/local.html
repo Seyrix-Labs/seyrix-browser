@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local fixture</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #f6f9ff 0%, #e8f0ff 55%, #e6fff7 100%);
+      color: #172033;
+    }
+    main {
+      width: min(720px, calc(100vw - 48px));
+      padding: 36px 38px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid #d8e3f5;
+      box-shadow: 0 24px 60px rgba(34, 66, 130, 0.14);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0b7a60;
+      background: #e2fbf3;
+      border: 1px solid #a9efdd;
+      border-radius: 999px;
+      padding: 5px 10px;
+    }
+    h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; margin: 18px 0 10px; }
+    p { font-size: 16px; line-height: 1.65; color: #45536b; margin: 0 0 16px; }
+    ul { margin: 0; padding-left: 20px; color: #45536b; line-height: 1.9; }
+    code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 14px;
+           background: #eef4ff; color: #1f5fd6; padding: 2px 6px; border-radius: 5px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    a.btn {
+      text-decoration: none; font-weight: 600; font-size: 14px;
+      padding: 10px 16px; border-radius: 10px;
+      background: #1f5fd6; color: #ffffff;
+    }
+    a.btn.secondary { background: #eef4ff; color: #1f5fd6; border: 1px solid #c8dbff; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">file:// fixture</span>
+    <h1>Local HTML rendering works</h1>
+    <p>
+      This page was loaded from disk through <code>file://</code>. If you can see this
+      styled card, the embedded WebView is rendering real HTML, CSS, and links inside the
+      egui chrome.
+    </p>
+    <ul>
+      <li>The address bar shows the normalized file URL.</li>
+      <li>Clicking a link navigates inside the viewport.</li>
+      <li>External HTTPS pages load through the same engine.</li>
+    </ul>
+    <div class="links">
+      <a class="btn" href="https://example.com">Open example.com</a>
+      <a class="btn secondary" href="https://www.rust-lang.org">Open rust-lang.org</a>
+    </div>
+  </main>
+</body>
+</html>
